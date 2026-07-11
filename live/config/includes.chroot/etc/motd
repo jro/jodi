@@ -1,0 +1,10 @@
+JODI installer media
+
+Run the guided installer with:
+
+  jodi
+
+Before installing, verify firmware mode and target disks:
+
+  test -d /sys/firmware/efi && echo UEFI || echo BIOS
+  lsblk -o NAME,SIZE,MODEL,TRAN,TYPE,MOUNTPOINTS

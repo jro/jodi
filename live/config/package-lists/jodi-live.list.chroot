@@ -1,0 +1,46 @@
+# Core live environment for JODI. All packages are official Debian packages.
+# ZFS remains DKMS-built; do not ship custom prebuilt modules.
+
+# Installer/runtime basics
+bash-completion
+curl
+file
+less
+sudo
+vim-tiny
+whiptail
+
+# Networking for real hardware and guided installs. The live ISO stays
+# text-first; Xfce is cached in the package pool for optional target installs.
+network-manager
+systemd-timesyncd
+wireless-regdb
+wpasupplicant
+
+# JODI install dependencies
+debootstrap
+dosfstools
+gdisk
+openssh-server
+# ZFS packages intentionally stay out of the live root. JODI installs/builds
+# zfsutils-linux/zfs-dkms on installer boot after confirmation, using the
+# ISO-local package pool when available.
+
+# Target bootloader packages are installed inside the target chroot by JODI.
+# Do not install grub-pc and grub-efi-amd64 into the live root together; they
+# conflict on Debian trixie.
+
+# Optional Debian task selection inside target chroot
+tasksel
+
+# Common real-hardware firmware. Keep this broad but official.
+firmware-linux-free
+firmware-linux-nonfree
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+firmware-mediatek
+firmware-sof-signed
+amd64-microcode
+intel-microcode

@@ -1,0 +1,45 @@
+# Packages cached on the ISO for target installs, but not necessarily installed
+# into the live root. Keep this curated: server/minimal remains the default
+# target, while Xfce workstation installs should be fast and local when chosen.
+
+# Base target configuration path
+locales
+dpkg-dev
+linux-headers-amd64
+linux-image-amd64
+console-setup
+zfs-dkms
+zfsutils-linux
+zfs-initramfs
+
+# Firmware / network / admin tools installed into the target by default
+network-manager
+systemd-timesyncd
+openssh-server
+sudo
+firmware-linux-free
+firmware-linux-nonfree
+
+# Target bootloader alternatives. These conflict if installed together, but are
+# safe as cached .deb files in the pool.
+grub-pc
+grub-efi-amd64
+dosfstools
+
+# Optional tasksel path
+tasksel
+task-xfce-desktop
+xfce4-terminal
+network-manager-gnome
+
+# Common real-hardware firmware and microcode
+wireless-regdb
+wpasupplicant
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+firmware-mediatek
+firmware-sof-signed
+amd64-microcode
+intel-microcode
